@@ -79,7 +79,7 @@ function site(x) {
 }
 
 export default {
-  id: 'raipur', name: 'School', x: 0, w: 4940,
+  id: 'raipur', name: 'School', x: 0, w: 3940,
   far: { w: 2500, p: .34, svg: () => {
     const c = '#A9CFCB', d = '#93BFBD', r = rnd(8); let s = P('M0 900V640Q220 596 470 632T980 612T1500 634T2020 606T2500 630V900Z', c);
     s += rep(22, i => { const x = 30 + i * 112 + r() * 40, h = 40 + r() * 96, w = 46 + r() * 50; return rect(x, 632 - h, w, h + 40, i % 3 ? c : d) + (i % 4 === 0 ? rect(x + w * .3, 632 - h - 20, 20, 20, d) : '') + rep(Math.floor(h / 26), k => rect(x + 8, 642 - h + k * 24, w - 16, 4, '#BBDBD5')); });
@@ -89,22 +89,22 @@ export default {
     return s;
   } },
   main: () => {
-    let s = rect(0, 690, 4940, 24, '#D9A66A') + rect(0, 712, 4940, 190, '#6C7690') + rect(0, 712, 4940, 8, '#EAD9B8');
-    s += rect(0, 846, 4940, 60, '#4F5A76');
-    s += rep(36, i => rect(40 + i * 138, 757, 74, 5, '#F4F4F0', { opacity: .55 }));
+    let s = rect(0, 690, 3940, 24, '#D9A66A') + rect(0, 712, 3940, 190, '#6C7690') + rect(0, 712, 3940, 8, '#EAD9B8');
+    s += rect(0, 846, 3940, 60, '#4F5A76');
+    s += rep(29, i => rect(40 + i * 138, 757, 74, 5, '#F4F4F0', { opacity: .55 }));
     // hero: low boundary wall, bougainvillea, gate
-    s += palm(60, 700, 330, '#1F5B4A', '#6B4A3A', -20) + wall(0, 1780, 74, '#F3C9B8', '#FFF3E2', '#E9B39E') + wall(1900, 420, 74, '#F3C9B8', '#FFF3E2', '#E9B39E');
-    s += bush(40, 628, 250, 46, '#2B7560', 2) + bush(560, 628, 330, 40, '#1F5B4A', 5) + bush(1080, 628, 300, 44, '#2B7560', 8) + rep(66, i => { const r = rnd(i * 77 + 3); r(); const a = [50, 575, 1095][i % 3] + r() * 270; return C(a, 596 + r() * 34, 3.4 + r() * 3.4, r() > .4 ? '#D93A7C' : '#F06AA0'); });
-    s += '<g transform="translate(520 0)">';
+    s += palm(60, 700, 330, '#1F5B4A', '#6B4A3A', -20) + wall(0, 780, 74, '#F3C9B8', '#FFF3E2', '#E9B39E') + wall(900, 420, 74, '#F3C9B8', '#FFF3E2', '#E9B39E');
+    s += bush(40, 628, 250, 46, '#2B7560', 2) + bush(560, 628, 210, 40, '#1F5B4A', 5) + rep(44, i => { const r = rnd(i * 77 + 3); r(); const a = [50, 575][i % 2] + r() * (i % 2 ? 180 : 230); return C(a, 596 + r() * 34, 3.4 + r() * 3.4, r() > .4 ? '#D93A7C' : '#F06AA0'); });
+    s += '<g transform="translate(-480 0)">';
     s += rect(1256, 560, 34, 140, '#E9B39E') + rect(1250, 552, 46, 12, '#FFF3E2') + C(1273, 542, 11, '#FFF3E2') + rect(1400, 560, 34, 140, '#E9B39E') + rect(1394, 552, 46, 12, '#FFF3E2') + C(1417, 542, 11, '#FFF3E2') + rep(10, i => rect(1294 + i * 10.6, 588, 4, 112, '#1F5B4A')) + rect(1290, 606, 110, 5, '#1F5B4A') + rect(1290, 670, 110, 5, '#1F5B4A') + dog(1216, 712);
     s += stationBoard(1470, 704, ['रायपुर', 'RAIPUR'], 'Home', 260) + '</g>';
-    s += '<g transform="translate(840 0)">';
+    s += '<g transform="translate(-160 0)">';
     s += house(1440, 330, 300, '#F07FA6', '#D9608C', '#FFF3E2', 5) + tree(1800, 704, 300, ['#1F5B4A', '#2B7560', '#143F34'], '#5A3A33', 4) + house(1840, 270, 246, '#F6C544', '#E0A326', '#FFF3E2', 9) + scooter(1560, 722);
     s += L('M1420 470Q1640 520 1800 440Q1960 506 2150 420', INK, 1.4) + rect(2126, 380, 9, 320, '#5B6377') + L('M2100 400h60M2106 418h48', '#5B6377', 5);
     s += dps(2180) + schoolBus(2560, 744);
     s += site(3160) + '</g>';
     return s;
   },
-  fore: () => P('M0 900V866Q1235 857 2470 866T4940 866V900Z', '#2A3552') + lift(truck(4410)),
-  swap: [{ x: 4710, to: 'campus' }],
+  fore: () => P('M0 900V866Q985 857 1970 866T3940 866V900Z', '#2A3552') + lift(truck(3410)),
+  swap: [{ x: 3710, to: 'campus' }],
 };

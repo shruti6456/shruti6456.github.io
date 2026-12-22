@@ -41,7 +41,7 @@ const hero = $('.hero');
 const walker = new Walker($('#walker'));
 const swaps = [{ x: -1e9, to: 'school' }, ...SCENES.flatMap(s => (s.swap || []).map(w => ({ x: s.x + w.x, to: w.to })))];
 // how old she is along the lane: a small child at the gate, seventeen when school ends, then a few years more to Paris
-const AGES = [[START, 6], [2900, 17], ['mohali', 18], ['varanasi', 20], ['iim', 22], ['flight', 24]].map(([x, a]) => [typeof x === 'string' ? SCENES.find(s => s.id === x).x : x, a]);
+const AGES = [[START, 6], [1900, 17], ['mohali', 18], ['varanasi', 20], ['iim', 22], ['flight', 24]].map(([x, a]) => [typeof x === 'string' ? SCENES.find(s => s.id === x).x : x, a]);
 const ageAt = x => { let i = AGES.findIndex(k => x < k[0]); if (i === 0) return AGES[0][1]; if (i < 0) return AGES.at(-1)[1]; const [a, u] = AGES[i - 1], [b, v] = AGES[i]; return lerp(u, v, (x - a) / (b - a)); };
 const lights = SCENES.flatMap(s => (s.lights || []).map(l => ({ a: s.x + l.x, b: s.x + l.x + l.w })));
 
@@ -104,23 +104,25 @@ function makeStops() {
   }
   STOPS = out.sort((a, b) => a - b).filter((x, i, l) => !i || x - l[i - 1] > 40);
 }
-// ---- the scroll map: scrolling walks her from stop to stop; near each stop she slows almost to a halt,
-// so there is a short stretch of scrolling where she stands and you read. About two-thirds the scrolling of a straight walk.
-const PACE = 2.6, PAUSE = .16, DRIFT = 45; // screen pixels she covers per pixel scrolled between stops; a pause's share of the screen height; world units she drifts while you read
+// ---- the scroll map: scrolling walks her from stop to stop; near each stop she slows down, so there is a short stretch
+// of scrolling where she drifts and you read. She changes pace over the first and last quarter of the way and is level in between.
+const PACE = 2.4, PAUSE = .16, DRIFT = 45; // screen pixels she covers per pixel scrolled between stops; a pause's share of the screen height; world units she drifts while you read
+const RAMP = .25, TOP = 2.2; // the share of the way spent changing pace; the fastest she ever walks, in screens a second, however hard you flick
 let MAP = [];
-const smooth = t => t * t * (3 - 2 * t);
+// distance covered at t, starting and ending at speed v (a share of the average) so there is no lurch where a pause meets the walk
+const pace = (t, v) => { const p = (1 - v * RAMP) / (1 - RAMP), up = u => v * u + (p - v) * u * u / (2 * RAMP); return t < RAMP ? up(t) : t > 1 - RAMP ? 1 - up(1 - t) : up(RAMP) + p * (t - RAMP); };
 function buildMap() {
-  const D = vh * PAUSE, R = PACE / S; // a pause's scroll length; world units per scrolled pixel
+  const D = vh * PAUSE, R = PACE / S, slow = Math.min(1, 2 * DRIFT / D / R); // a pause's scroll length; world units per scrolled pixel
   MAP = []; let y = 0;
   const seg = (x0, x1, h, ease) => { if (h > 0 && x1 > x0) { MAP.push({ y0: y, y1: y + h, x0, x1, ease }); y += h; } };
   STOPS.forEach((s, i) => {
     const prev = STOPS[i - 1], next = STOPS[i + 1];
     const d0 = i ? Math.min(DRIFT, (s - prev) / 4) : 0, d1 = Math.min(DRIFT, ((next ?? END) - s) / 4);
-    if (i) seg(prev + Math.min(DRIFT, (s - prev) / 4), s - d0, (s - d0 - prev - Math.min(DRIFT, (s - prev) / 4)) / R, true);
-    seg(s - d0, s + d1, i ? D : D / 2, false);
+    if (i) seg(prev + Math.min(DRIFT, (s - prev) / 4), s - d0, (s - d0 - prev - Math.min(DRIFT, (s - prev) / 4)) / R, slow);
+    seg(s - d0, s + d1, i ? D : D / 2, 0);
   });
   const last = STOPS.at(-1) + Math.min(DRIFT, (END - STOPS.at(-1)) / 4);
-  seg(last, END, (END - last) / R, false);
+  seg(last, END, (END - last) / R, 0);
   len = y;
 }
 const segAt = r => { let lo = 0, hi = MAP.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (MAP[m].y1 <= r) lo = m + 1; else hi = m; } return MAP[lo]; };
@@ -130,10 +132,10 @@ const anchor = x => portrait ? .24 : lerp(.11, .34, ease((x - START) / 1100));
 // ---- frame
 let px = START, prev = performance.now(), first = true, cur = -1, count = 0;
 let hold = null;
-function xOf(y) { const r = clamp(y - walkEl.offsetTop, 0, len), g = segAt(r), t = (r - g.y0) / (g.y1 - g.y0); return g.x0 + (g.x1 - g.x0) * (g.ease ? smooth(t) : t); }
+function xOf(y) { const r = clamp(y - walkEl.offsetTop, 0, len), g = segAt(r), t = (r - g.y0) / (g.y1 - g.y0); return g.x0 + (g.x1 - g.x0) * (g.ease ? pace(t, g.ease) : t); }
 function yOf(x) {
   x = clamp(x, START, END); const g = MAP.find(g => x <= g.x1) || MAP.at(-1), u = clamp((x - g.x0) / (g.x1 - g.x0), 0, 1);
-  let t = u; if (g.ease) { let lo = 0, hi = 1; for (let k = 0; k < 24; k++) { t = (lo + hi) / 2; if (smooth(t) < u) lo = t; else hi = t; } }
+  let t = u; if (g.ease) { let lo = 0, hi = 1; for (let k = 0; k < 24; k++) { t = (lo + hi) / 2; if (pace(t, g.ease) < u) lo = t; else hi = t; } }
   return walkEl.offsetTop + g.y0 + t * (g.y1 - g.y0);
 }
 const target = () => hold ?? xOf(scrollY);
@@ -149,7 +151,9 @@ function frame(now) {
   const past = scrollY > walkEl.offsetTop + len + vh * .9;
   if (!past || first) {
     const tx = target();
-    px = first || still ? tx : px + (tx - px) * (1 - Math.exp(-dt * 7));
+    // a hard flick can throw the page several screens in an instant: she hurries, but never blurs past. Jumps across the lane (the map, the scrollbar) are not held back
+    const far = tween || Math.abs(tx - px) > 6 * vw / S, most = far ? Infinity : TOP * vw / S * dt;
+    px = first || still ? tx : px + clamp((tx - px) * (1 - Math.exp(-dt * 7)), -most, most);
     if (Math.abs(tx - px) < .2) px = tx;
     draw(dt, now / 1000);
   }
@@ -214,15 +218,10 @@ addEventListener('keydown', e => {
   const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!dir) return;
   e.preventDefault(); const n = stopFrom(tween ? xOf(tween.y1) : here(), dir); if (n != null) travel(n);
 });
-// stop scrolling just short of a stop and she takes the last few steps to it, in the direction you were going
-let settleT, lastY = scrollY, dirY = 1;
-const settle = () => {
-  const r = scrollY - walkEl.offsetTop; if (tween || hold !== null || dlg.open || r <= 0 || r >= len - 2) return;
-  const g = segAt(r); if (!g.ease) return;
-  const t = (r - g.y0) / (g.y1 - g.y0);
-  if (dirY > 0 && t > .74) travel(stopFrom(g.x1 - 50, 1)); else if (dirY < 0 && t < .26) travel(stopFrom(g.x0 + 50, -1));
-};
-addEventListener('scroll', () => { if (scrollY !== lastY) dirY = Math.sign(scrollY - lastY); lastY = scrollY; clearTimeout(settleT); settleT = setTimeout(settle, 200); }, { passive: true });
+// the page only moves by itself after a key or a button, and lets go the moment you scroll, so the two never pull against each other
+const letGo = () => { tween = null; };
+for (const t of ['wheel', 'touchstart']) addEventListener(t, letGo, { passive: true });
+addEventListener('keydown', e => { if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) letGo(); });
 $('[data-go=walk]').addEventListener('click', () => travel(STOPS[1]));
 
 if ($('.posting')) letterbox($('.posting'), still);
@@ -245,6 +244,8 @@ const dlg = $('#door'); let opener;
 function openDoor(id, from) { opener = from; const t = $(`#p-${id}`); dlg.querySelector('.door-body').replaceChildren(t.content.cloneNode(true)); dlg.dataset.id = id; dlg.showModal(); dlg.scrollTop = 0; }
 $$('[data-door]').forEach(b => b.addEventListener('click', () => openDoor(b.dataset.door, b)));
 dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.door-close')) dlg.close(); });
+// opening one project closes the last one, which can slide the new title off the top: keep it in view
+dlg.addEventListener('toggle', e => { if (e.target.open && e.target.matches('.six details')) e.target.firstElementChild.scrollIntoView({ block: 'nearest' }); }, true);
 dlg.addEventListener('close', () => opener?.focus({ preventScroll: true }));
 $$('[data-copy]').forEach(b => b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1600); } catch { location.href = 'mailto:' + b.dataset.copy; } }));
 

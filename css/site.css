@@ -83,8 +83,8 @@ svg text { font-family: 'Anek Latin', 'Anek Devanagari', 'Anek Gurmukhi', sans-s
 .bulb .glow { opacity: 0; transition: opacity .6s; } .bulb .glass { transition: fill .4s; }
 .bulb.lit .glow { opacity: 1; } .bulb.lit .glass { fill: #FFE27A; }
 
-.body3d .scan { animation: scan 2.8s ease-in-out infinite alternate; }
-@keyframes scan { to { transform: translateY(122px); } }
+.scanline { animation: scanline 2.8s ease-in-out infinite alternate; }
+@keyframes scanline { to { transform: translateY(122px); } }
 .rec circle { animation: blink 1.2s steps(2) infinite; }
 @keyframes blink { 50% { opacity: .15; } }
 .art, .sprite { pointer-events: none; }
@@ -102,8 +102,7 @@ dialog::backdrop { background: rgba(12, 14, 40, .72); }
 dialog[open] { animation: openup .24s ease-out; }
 @keyframes openup { from { transform: translateY(18px); opacity: 0; } }
 dialog::before { content: ''; display: block; height: 40px; background: radial-gradient(circle at 20px 22px, var(--c) 18px, transparent 18.6px) 0 0 / 80px 40px, radial-gradient(circle at 20px 22px, var(--d) 18px, transparent 18.6px) 40px 0 / 80px 40px, repeating-linear-gradient(90deg, var(--c) 0 40px, var(--d) 40px 80px) 0 0 / 100% 22px no-repeat; }
-dialog[data-id=lvmh] { --c: #5C3B2E; --d: #E9C27A; } dialog[data-id=lufthansa] { --c: #16275C; } dialog[data-id=enroads] { --c: #1F7A52; --d: #DDF0E4; }
-dialog[data-id=fintech] { --c: #C8342B; --d: #FFE3C2; } dialog[data-id=teamhub] { --c: #23555A; --d: #F4DDB6; } dialog[data-id=python] { --c: #7A4C1F; } dialog[data-id=thesis] { --c: #2F6672; --d: #F2B544; }
+dialog[data-id=thesis] { --c: #2F6672; --d: #F2B544; }
 .door-close { position: sticky; float: right; top: 12px; margin: 0 16px 0 0; z-index: 2; font: inherit; font-weight: 650; cursor: pointer; border: 2px solid var(--ink); background: #FFFDF7; color: var(--ink); border-radius: 6px; padding: 5px 14px 3px; }
 .door-close:hover { background: var(--ink); color: #fff; }
 .door-body { padding: 4px clamp(20px, 5vw, 40px) 36px; }
@@ -190,7 +189,7 @@ html[data-look] .hello h2 { white-space: normal; }
 html[data-look] .acts { gap: 12px; margin-top: 32px; }
 html[data-look] .btn { display: inline-flex; align-items: center; height: 48px; padding: 0 24px; font-family: var(--text); font-size: 15px; font-weight: 500; line-height: 1; border: 1px solid var(--btn, var(--ink)); background: var(--btn, var(--ink)); color: var(--btn-ink, #fff); border-radius: var(--radius, 999px); transition: background .25s, color .25s, border-color .25s; }
 html[data-look] .btn.line { background: transparent; color: var(--btn, var(--ink)); }
-html[data-look] .note[data-at^=iim] .btn.line:not(:hover) { background: var(--paper); }
+html[data-look] .note .btn.line:not(:hover) { background: var(--paper); }
 html[data-look] .btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink, #fff); }
 html[data-look] .night .note .btn { --btn: #fff; --btn-ink: var(--ink); }
 /* progress along the bottom */
@@ -352,6 +351,18 @@ html[data-look] .door-close { border: 1px solid var(--ink); border-radius: var(-
 html[data-look] .door-body { padding-top: 24px; }
 html[data-look] .door-body h2, html[data-look] .big b { font-family: var(--display); font-weight: var(--d-weight, 700); font-stretch: normal; }
 html[data-look] .bars p { background: color-mix(in srgb, var(--ink) 6%, transparent); } html[data-look] .bars p::before { background: color-mix(in srgb, var(--accent) 28%, transparent); } html[data-look] .bars .hot::before { background: color-mix(in srgb, var(--accent) 60%, transparent); }
+/* school projects: one list, one open at a time */
+html[data-look] .six { margin-top: 24px; border-top: 1px solid var(--rule); }
+html[data-look] .six details { border-bottom: 1px solid var(--rule); }
+html[data-look] .six summary { display: grid; grid-template-columns: 132px 1fr 16px; gap: 4px 16px; align-items: baseline; padding: 16px 0; cursor: pointer; list-style: none; scroll-margin: 56px 0 16px; }
+html[data-look] .six summary::-webkit-details-marker { display: none; }
+html[data-look] .six summary::after { content: ''; width: 10px; height: 10px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); justify-self: center; }
+html[data-look] .six details[open] summary::after { transform: translateY(3px) rotate(225deg); }
+html[data-look] .six summary:hover b { text-decoration: underline; text-underline-offset: 4px; }
+html[data-look] .six summary b { font-weight: 600; } html[data-look] .six summary span { color: var(--muted); font-size: 16px; line-height: 1.4; }
+html[data-look] .six details > div { padding: 0 0 24px; } html[data-look] .six .when { color: var(--muted); font-size: 15px; margin-bottom: 12px; }
+html[data-look] .six details > div > p:not(.when) { margin-top: 12px; } html[data-look] .six .big b { font-size: 56px; } html[data-look] .six .bars { margin-top: 0; }
+@media (max-width: 620px) { html[data-look] .six summary { grid-template-columns: 1fr 16px; } html[data-look] .six summary span { grid-row: 2; } html[data-look] .six summary::after { grid-column: 2; grid-row: 1; } }
 /* text arrives line by line */
 html[data-look] .note > * { transition: transform .9s cubic-bezier(.16, 1, .3, 1), opacity .6s; }
 html[data-look] .note:not(.in) > * { transform: translateY(24px); opacity: 0; }
@@ -399,7 +410,8 @@ html[data-look] .portrait .hello h2 { font-size: clamp(22px, 6.2vw, 30px); white
   html[data-look] .bar { padding-block: 8px; }
   html[data-look] .stage { --strip: 32px; }
   html[data-look] .rail { height: 17px; bottom: 7px; }
-  html[data-look] .note { top: 44px; width: min(46vw, 400px); padding: 10px 14px 12px; background: color-mix(in srgb, var(--paper) 92%, transparent); }
+  html[data-look] .note { top: 44px; width: min(46vw, 400px); padding: 10px 14px 12px; background: color-mix(in srgb, var(--paper) 92%, transparent); transition: background-color .4s; }
+  html[data-look] .note:not(.in) { background: transparent; }
   html[data-look] .note h2 { font-size: 20px; }
   html[data-look] .note p { font-size: 13.5px; line-height: 1.38; margin-top: 6px; }
   html[data-look] .acts { margin-top: 10px; gap: 8px; }

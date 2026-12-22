@@ -9,8 +9,8 @@ const slot = (x, name) => rect(x, 105, 42, 7, I, { rx: 3.5 }) + T(x + 21, 98, na
 const box = () => rect(52, 200, 10, 118, '#9AA3B8') + rect(90, 200, 10, 118, '#9AA3B8') + rect(40, 311, 72, 8, '#9AA3B8', { rx: 2 })
   + rect(24, 66, 112, 150, '#D9A400', { rx: 12 }) + rect(24, 66, 104, 150, '#FFD400', { rx: 12 })
   + P('M18 76Q18 58 36 58H124Q142 58 142 76Z', '#FFE26A') + L('M18 76H142', '#C98A12', 2)
-  + slot(31, 'Paris') + slot(79, 'Étranger')
-  + rect(38, 146, 76, 56, '#FFFFFF', { rx: 3 }) + T(76, 164, 'Lettres', 14, '#2F5FAF', { w: 700 }) + L('M50 175H102M50 183H102M50 191H84', '#9AA3B8', 2.4);
+  + slot(31, 'Paris') + slot(79, 'Abroad')
+  + rect(38, 146, 76, 56, '#FFFFFF', { rx: 3 }) + T(76, 164, 'Letters', 14, '#2F5FAF', { w: 700 }) + L('M50 175H102M50 183H102M50 191H84', '#9AA3B8', 2.4);
 const letter = () => G('translate(-1 9) rotate(-5 116 112)', rect(97, 99, 38, 25, '#FFFFFF', { rx: 1.5 }), L('M97.5 100L116 114L134.5 100', '#9AA3B8', 1.6), rect(97, 99, 38, 25, 'none', { rx: 1.5, stroke: '#2F5FAF', 'stroke-width': 1.4 }));
 
 export function letterbox(svg, still) {

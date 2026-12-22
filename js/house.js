@@ -2,7 +2,7 @@
 // to the fact-checker, and her at the front door with the last word.
 import { Walker } from './walker.js';
 import { paint } from './look.js';
-import { body } from './scene-sculpt.js';
+import { figure } from './scene-sculpt.js';
 import { rect, poly, P, L, C, E, T, G, rep } from './draw.js';
 
 // the four inks, their tints, and the dark they make when overprinted
@@ -36,7 +36,7 @@ const ROOMS = {
   sculpt: () => room(PK3, OR, lamp(120, 26, YE)
     + rect(232, 96, 50, 5, BL) + rep(3, i => rect(236 + i * 15, 82, 11, 14, [YE, GR, PK][i])) + rect(232, 136, 50, 5, BL) + rep(2, i => rect(238 + i * 20, 118, 15, 18, [BL2, OR][i]))
     + L('M78 222L104 60M162 222L136 60M120 60V210', BL, 6) + rect(62, 64, 116, 126, DK, { rx: 2 }) + rect(68, 70, 104, 114, '#5B3A78')
-    + `<svg x="78" y="72" width="84" height="104" viewBox="0 0 110 146">${paint(body.svg).replaceAll('fig', 'fig2')}</svg>` + T(120, 181, 'sculpt.cafe', 11, PA, { w: 600 }) + rect(66, 190, 108, 7, BL)
+    + `<svg x="78" y="72" width="84" height="104" viewBox="0 0 110 146">${paint(figure('fig-house'))}</svg>` + T(120, 181, 'sculpt.cafe', 11, PA, { w: 600 }) + rect(66, 190, 108, 7, BL)
     + L('M184 222L196 152M222 222L210 152M188 200H218M191 178H215', DK, 4) + rect(188, 146, 30, 7, DK, { rx: 2 })
     + bub(203, 147, YE, { flip: -1, look: [4, 1], arms: [[-1, -30, -14]] }) + move('nod', 182, 116, L('M180 117Q176 112 170 112', DK, 4.4) + L('M174 114L156 106', OR, 4) + P('M158 101L148 103L156 111Z', PK))
     + bub(42, 222, GR, { look: [4, -4], arms: [[1, 30, -44], [-1, -26, -12]] }) + move('nod', 70, 178, rect(68, 116, 7, 64, YE), rep(7, i => L(`M68 ${122 + i * 8}h4`, DK, 1.4)))),

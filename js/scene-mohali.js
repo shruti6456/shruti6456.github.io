@@ -2,11 +2,11 @@ import { coach, lift } from './vehicles.js';
 import { f, rnd, rect, poly, P, L, C, E, G, T, rep, tree, bush, cloud, stationBoard, lampTwin } from './draw.js';
 const INK = '#16264A';
 function hostel(x) { // white frame, red louvred balconies
-  const y = 700, W = 640, fl = 98; let s = rect(x, y - fl * 4, W, fl * 4, '#EFF3F5') + rect(x - 10, y - fl * 4 - 14, W + 20, 16, '#CFD8DF');
-  for (let r = 0; r < 4; r++) for (let c = 0; c < 8; c++) { const a = x + 8 + c * 79, b = y - fl * (r + 1) + 10; s += rect(a, b, 71, fl - 14, '#39506F') + rect(a, b, 71, 22, '#22365A') + rect(a + 8, b + 14, 24, 56, '#5A3A33') + rect(a + 40, b + 18, 24, 30, '#7FB2D0') + (r ? rect(a, b + 46, 71, fl - 60, '#C8412F') + rep(5, i => rect(a, b + 49 + i * 7.4, 71, 2.4, '#9D2E20')) : ''); }
-  s += rep(9, i => rect(x + i * 79, y - fl * 4, 8, fl * 4, '#FFFFFF') + rect(x + i * 79 + 5.5, y - fl * 4, 2.5, fl * 4, '#C2CDD6'));
+  const y = 700, W = 324, fl = 98; let s = rect(x, y - fl * 4, W, fl * 4, '#EFF3F5') + rect(x - 10, y - fl * 4 - 14, W + 20, 16, '#CFD8DF');
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { const a = x + 8 + c * 79, b = y - fl * (r + 1) + 10; s += rect(a, b, 71, fl - 14, '#39506F') + rect(a, b, 71, 22, '#22365A') + rect(a + 8, b + 14, 24, 56, '#5A3A33') + rect(a + 40, b + 18, 24, 30, '#7FB2D0') + (r ? rect(a, b + 46, 71, fl - 60, '#C8412F') + rep(5, i => rect(a, b + 49 + i * 7.4, 71, 2.4, '#9D2E20')) : ''); }
+  s += rep(5, i => rect(x + i * 79, y - fl * 4, 8, fl * 4, '#FFFFFF') + rect(x + i * 79 + 5.5, y - fl * 4, 2.5, fl * 4, '#C2CDD6'));
   s += rep(5, i => rect(x - 4, y - fl * i - 4, W + 8, 7, '#FFFFFF'));
-  s += [[1, 2, '#F2A71B'], [2, 5, '#4EA08A'], [3, 1, '#E77BA1'], [1, 6, '#F4F4F0']].map(([r, c, k]) => rect(x + 24 + c * 79, y - fl * (r + 1) + 46, 24, 32, k)).join('');
+  s += [[1, 2, '#F2A71B'], [2, 3, '#4EA08A'], [3, 1, '#E77BA1'], [1, 0, '#F4F4F0']].map(([r, c, k]) => rect(x + 24 + c * 79, y - fl * (r + 1) + 46, 24, 32, k)).join('');
   return s;
 }
 function academic(x) { // long concrete fins
@@ -45,7 +45,7 @@ function aashray(x) {
 const kid = (x, y, c, b, h, s = 1) => G(`translate(${x} ${y}) scale(${s})`, L('M-5 0V-26M6 0V-26', '#7A4A33', 6), P('M-11 -22L-9 -56Q0 -62 9 -56L11 -22Z', c), rect(-19, -54, 13, 26, b, { rx: 4 }), C(1, -70, 11, '#A9683F'), P(h ? 'M-11 -70A12 12 0 0 1 12 -74C6 -78 -2 -78 -6 -66L-8 -58C-14 -58 -12 -66 -11 -70Z' : 'M-11 -70A12 12 0 0 1 13 -72C6 -76 -4 -76 -8 -66Z', '#1B1014'), h ? C(-13, -78, 5, '#1B1014') : '');
 
 export default {
-  id: 'mohali', name: 'College', x: 4420, w: 4080,
+  id: 'mohali', name: 'College', x: 4420, w: 3760,
   far: { w: 2300, p: .34, svg: () => {
     let s = P('M0 900V600L180 520L300 570L470 470L620 560L800 500L960 572L1150 480L1330 566L1500 516L1700 580L1900 498L2090 576L2300 530V900Z', '#B9D5E6', { opacity: .75 }); // Shivalik hills
     s += P('M0 900V650Q300 612 640 640T1300 628T2300 640V900Z', '#8FBFA6') + rep(26, i => { const r = rnd(i + 40); r(); const x = i * 92 + r() * 40; return E(x, 646, 40 + r() * 30, 30 + r() * 22, i % 2 ? '#7DB197' : '#8FBFA6'); });
@@ -53,21 +53,21 @@ export default {
   } },
   main: () => {
     let s = rect(0, 690, 4200, 24, '#E4E1D6') + rect(0, 712, 4200, 190, '#59647F') + rect(0, 846, 4200, 60, '#434E6A');
-    s += rep(30, i => rect(i * 60, 712, 30, 9, i % 2 ? '#17171C' : '#FFC72C')) + rep(9, i => rect(980 + i * 26, 726, 15, 112, '#EDF0F4', { transform: `skewX(-14)`, 'transform-origin': `${980 + i * 26} 800` }));
-    s += tree(250, 704, 400, ['#2C7A4B', '#3C9A63', '#1F5B3A'], '#5A4238', 2) + academic(330) + tree(930, 704, 340, ['#2C7A4B', '#3C9A63', '#1F5B3A'], '#5A4238', 7) + hostel(1010) + tree(1700, 706, 360, ['#23683F', '#31865A', '#18492D'], '#5A4238', 9);
-    s += bush(330, 706, 560, 42, '#1F5B3A', 12) + bush(1010, 706, 300, 34, '#2C7A4B', 3) + [300, 780, 1250, 1690].map(x => lampTwin(x, 716)).join('') + bike(1350, 716, '#E5532D') + bike(1440, 716, '#2E8BC0') + bike(1520, 716, '#F2A71B');
+    s += rep(30, i => rect(i * 60, 712, 30, 9, i % 2 ? '#17171C' : '#FFC72C')) + rep(9, i => rect(940 + i * 26, 726, 15, 112, '#EDF0F4', { transform: `skewX(-14)`, 'transform-origin': `${940 + i * 26} 800` }));
+    s += tree(250, 704, 400, ['#2C7A4B', '#3C9A63', '#1F5B3A'], '#5A4238', 2) + academic(330) + tree(930, 704, 340, ['#2C7A4B', '#3C9A63', '#1F5B3A'], '#5A4238', 7) + hostel(1010) + tree(1385, 706, 340, ['#23683F', '#31865A', '#18492D'], '#5A4238', 9);
+    s += bush(330, 706, 560, 42, '#1F5B3A', 12) + bush(1010, 706, 300, 34, '#2C7A4B', 3) + [300, 780, 1390].map(x => lampTwin(x, 716)).join('') + bike(1060, 716, '#E5532D') + bike(1150, 716, '#2E8BC0') + bike(1232, 716, '#F2A71B');
     s += stationBoard(24, 704, ['ਮੋਹਾਲੀ &#160; मोहाली', 'MOHALI'], 'IISER, 2020 to 2025', 300);
-    s += stage(1810);
-    s += tree(2770, 706, 250, ['#2C7A4B', '#3C9A63', '#1F5B3A'], '#5A4238', 14) + aashray(2860) + rep(7, i => kid(2790 + i * 40 + (i > 4 ? 190 : 0), 716, ['#E5342F', '#2E8BC0', '#F2A71B', '#3C9A63', '#D93A7C'][i % 5], ['#F2A71B', '#D93A7C', '#2E8BC0'][i % 3], i % 2, .92)) + rep(8, i => kid(2814 + i * 41 + (i > 4 ? 130 : 0), 732, ['#3C9A63', '#F2A71B', '#D93A7C', '#2E8BC0', '#E5342F'][i % 5], ['#E5342F', '#2E8BC0', '#F2A71B'][i % 3], (i + 1) % 2));
+    s += stage(1490);
+    s += tree(2450, 706, 250, ['#2C7A4B', '#3C9A63', '#1F5B3A'], '#5A4238', 14) + aashray(2540) + rep(7, i => kid(2470 + i * 40 + (i > 4 ? 190 : 0), 716, ['#E5342F', '#2E8BC0', '#F2A71B', '#3C9A63', '#D93A7C'][i % 5], ['#F2A71B', '#D93A7C', '#2E8BC0'][i % 3], i % 2, .92)) + rep(8, i => kid(2494 + i * 41 + (i > 4 ? 130 : 0), 732, ['#3C9A63', '#F2A71B', '#D93A7C', '#2E8BC0', '#E5342F'][i % 5], ['#E5342F', '#2E8BC0', '#F2A71B'][i % 3], (i + 1) % 2));
     return s;
   },
   fore: () => {
     let s = P('M0 900V866Q1050 857 2100 866T4200 866V900Z', '#22304F');
     // fest crowd
-    s += rep(21, i => { const r = rnd(i * 13 + 5); r(); const x = 1760 + i * 48, h = 18 + r() * 26; const up = r() > .45; return P(`M${f(x - 26)} 902Q${f(x - 24)} ${f(866 - h)} ${f(x)} ${f(862 - h)}Q${f(x + 24)} ${f(866 - h)} ${f(x + 26)} 902Z`, '#0E0A24') + C(x, 848 - h, 14, '#0E0A24') + (up ? L(`M${f(x + 14)} ${f(872 - h)}L${f(x + 24)} ${f(838 - h)}L${f(x + 18 + r() * 12)} ${f(806 - h)}`, '#0E0A24', 8) : ''); });
-    s += lift(coach(3470, 'MOHALI &#8594; VARANASI'));
+    s += rep(21, i => { const r = rnd(i * 13 + 5); r(); const x = 1440 + i * 48, h = 18 + r() * 26; const up = r() > .45; return P(`M${f(x - 26)} 902Q${f(x - 24)} ${f(866 - h)} ${f(x)} ${f(862 - h)}Q${f(x + 24)} ${f(866 - h)} ${f(x + 26)} 902Z`, '#0E0A24') + C(x, 848 - h, 14, '#0E0A24') + (up ? L(`M${f(x + 14)} ${f(872 - h)}L${f(x + 24)} ${f(838 - h)}L${f(x + 18 + r() * 12)} ${f(806 - h)}`, '#0E0A24', 8) : ''); });
+    s += lift(coach(3150, 'MOHALI &#8594; VARANASI'));
     return s;
   },
-  lights: [{ x: 1740, w: 980 }],
-  swap: [{ x: 3790, to: 'lab' }],
+  lights: [{ x: 1420, w: 980 }],
+  swap: [{ x: 3470, to: 'lab' }],
 };
