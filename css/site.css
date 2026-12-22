@@ -190,6 +190,7 @@ html[data-look] .hello h2 { white-space: normal; }
 html[data-look] .acts { gap: 12px; margin-top: 32px; }
 html[data-look] .btn { display: inline-flex; align-items: center; height: 48px; padding: 0 24px; font-family: var(--text); font-size: 15px; font-weight: 500; line-height: 1; border: 1px solid var(--btn, var(--ink)); background: var(--btn, var(--ink)); color: var(--btn-ink, #fff); border-radius: var(--radius, 999px); transition: background .25s, color .25s, border-color .25s; }
 html[data-look] .btn.line { background: transparent; color: var(--btn, var(--ink)); }
+html[data-look] .note[data-at^=iim] .btn.line:not(:hover) { background: var(--paper); }
 html[data-look] .btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink, #fff); }
 html[data-look] .night .note .btn { --btn: #fff; --btn-ink: var(--ink); }
 /* progress along the bottom */
@@ -325,6 +326,7 @@ html[data-look] .cv-sec h3 { font-family: var(--text); font-size: 15px; font-wei
 html[data-look] .cv h4 { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
 html[data-look] .cv time, html[data-look] .door-body .k { color: var(--muted); font-size: 15px; }
 html[data-look] .cv dd { text-wrap: balance; }
+html[data-look] .cv article p a { white-space: nowrap; }
 html[data-look] .cv article p { text-wrap: pretty; color: var(--muted); font-size: 16px; margin-top: 4px; }
 html[data-look] .cv article + article { margin-top: 28px; }
 html[data-look] .board { background: var(--end-bg); color: var(--end-ink); padding: 0; position: relative; --lane: 52px; }
@@ -415,5 +417,5 @@ html[data-look] .portrait .hello h2 { font-size: clamp(22px, 6.2vw, 30px); white
   .bar, .skip, #walk, #bag, #ai, #contact, dialog, .screen-only { display: none !important; } .print-only { display: block; }
   .cv { padding: 0; max-width: none; } .cv h2 { font-size: 23pt; font-weight: 700; } .cv-top { margin-bottom: 8pt; } .cv-top > div { flex: 1 1 100%; } .cv-lead { font-size: 9.2pt; margin-top: 4pt; max-width: none; } .cv-contact { margin-top: 4pt; font-weight: 600; }
   .cv-sec { grid-template-columns: 66pt 1fr; gap: 12pt; border-top-width: 1.2pt; padding: 5pt 0 6.5pt; } .cv-sec h3 { font-size: 10.4pt; font-weight: 700; }
-  .cv h4 { font-size: 9.1pt; font-weight: 600; } .cv article { break-inside: avoid; } .cv article + article { margin-top: 5pt; } .cv article p { max-width: none; grid-column: 1 / -1; } .cv dl { gap: 1.5pt 10pt; }
+  .cv h4 { font-size: 9.1pt; font-weight: 600; } .cv article { break-inside: avoid; column-gap: 8pt; } .cv article + article { margin-top: 5pt; } .cv article p { max-width: none; grid-column: 1 / -1; } .cv dl { gap: 1.5pt 10pt; }
 }
